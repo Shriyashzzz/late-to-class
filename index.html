@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3557">
+  <meta name="description" content="Explore the College of San Mateo in 3D. Swing across campus, climb every roof and get to class on time. Unofficial.">
+  <title>Late to Class: explore the College of San Mateo in 3D</title>
+  <!-- What people see when the link is shared. These need full addresses. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shriyashzzz.github.io/late-to-class/">
+  <meta property="og:title" content="Late to Class">
+  <meta property="og:description" content="The College of San Mateo as a 3D game. Swing across campus, climb every roof and get to class on time. Unofficial fan project.">
+  <meta property="og:image" content="https://shriyashzzz.github.io/late-to-class/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3557'/%3E%3Cpath d='M5 23 16 8l11 15z' fill='%23f59a2c'/%3E%3C/svg%3E">
+  <style>html{background:#0f3557}.loading body>:not(#loading){visibility:hidden}#loading{z-index:99;color:#fff;background:#0f3557;place-content:center;gap:14px;padding:24px;font-family:Overpass Variable,system-ui,sans-serif;transition:opacity .45s;display:grid;position:fixed;inset:0}#loading b{font-size:clamp(2.25rem,7vw,3.75rem);font-weight:850;line-height:1.05}#loading p{color:#c3d6e6;margin:0;font-size:1.0625rem}#loadBar{background:#0a2842;border-radius:4px;width:min(360px,80vw);height:8px;overflow:hidden}#loadBar i{transform-origin:0;background:#f59a2c;border-radius:4px;height:100%;transition:transform .35s ease-out;animation:5s cubic-bezier(.1,.7,.3,1) both fetching;display:block;transform:scaleX(.02)}@keyframes fetching{to{transform:scaleX(.18)}}#loading.done{opacity:0;pointer-events:none}</style>
+  <script type="module" crossorigin src="./assets/index-uHu-obZD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BscSHntf.css">
+</head>
+<body>
+  <div id="loading">
+    <b>Late to Class</b>
+    <p id="loadText" role="status">Opening the game</p>
+    <div id="loadBar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <noscript><p>This game needs JavaScript. Turn it on and refresh.</p></noscript>
+  </div>
+  <main id="stage">
+    <canvas id="view" aria-label="3D model of the campus. Every building is also in the directory."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <p id="problem" hidden>Your browser couldn’t start the 3D view. The directory still works. To see the campus, turn on hardware acceleration or try another browser.</p>
+  </main>
+
+  <aside id="sign" aria-label="Campus directory">
+    <section id="directory">
+      <h1>College of San Mateo <span>in 3D</span></h1>
+      <button id="resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to campus</button>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="search" type="search" placeholder="Find a building or number" aria-label="Find a building by name or number" autocomplete="off">
+      </label>
+      <ul id="list"></ul>
+      <p id="empty" hidden></p>
+    </section>
+    <section id="detail" hidden aria-live="polite"></section>
+    <footer>Unofficial, not run by the college. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, terrain from USGS. Heights and most trees are estimates.</footer>
+  </aside>
+
+  <nav id="tools" aria-label="View controls">
+    <button id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="north" aria-label="Face north"><svg id="needle" viewBox="0 0 24 24"><path class="n" d="M12 3 8 12h8z"/><path d="m12 21 4-9H8z"/></svg></button>
+    <button id="home" aria-label="Show the whole campus"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+
+  <section id="title" hidden>
+    <h2>Late to Class</h2>
+    <p>Explore the College of San Mateo.</p>
+    <div class="go"><button id="play">Free roam</button><button id="playMissions">Missions</button><button id="browse">Browse the map</button></div>
+    <p class="credit">Unofficial, not run by the college. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, terrain from USGS.</p>
+  </section>
+
+  <section id="hud" hidden aria-label="Game">
+    <div id="stats"><p><b id="found">0/25</b> buildings</p><p><b id="roofs">0/25</b> roofs</p><p><b id="coins">0</b> coins</p><p><b id="score">0</b> points</p></div>
+    <p id="next" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 6 19l6-3 6 3z"/></svg><b id="nextName"></b> <span id="nextFar"></span></p>
+    <div id="mission" hidden><p id="goal"></p><strong id="timer">0.0</strong><button id="quit" aria-label="Pause mission"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><kbd>P</kbd></button></div>
+    <div id="marker" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <div id="combo" hidden><p></p><strong></strong></div>
+    <div id="dash"><canvas id="minimap" width="340" height="340" aria-hidden="true"></canvas><div><p><b id="speed">0</b> mph</p></div></div>
+    <div id="boost" role="img" aria-label="Boost, hold Shift"><div><i id="boostFill"></i></div><kbd>Shift</kbd></div>
+    <div id="moves" aria-label="Controls"></div>
+    <div id="menu">
+      <button id="missionsBtn">Missions <kbd>C</kbd></button>
+      <button id="mapBtn">Map <kbd>M</kbd></button>
+      <button id="pauseBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><span>Pause</span> <kbd>P</kbd></button>
+      <div id="side"><button id="fullBtn">Full screen <kbd>G</kbd></button><button id="skyBtn" aria-label="Change time of day"><span>Golden hour</span> <kbd>T</kbd></button></div>
+    </div>
+    <div id="missions" role="dialog" aria-modal="true" aria-labelledby="missionsTitle" hidden>
+      <div class="head"><div><h2 id="missionsTitle">Missions</h2><p id="missionsText"></p></div><span id="award" hidden></span></div>
+      <button id="again" hidden>Try again</button>
+      <ul id="missionList">
+        <li><button data-mission="class"><kbd>1</kbd><span><strong>Late to Class</strong>Reach each building before the bell. It gets faster every time.</span><em id="bestClass"></em></button></li>
+        <li><button data-mission="rings"><kbd>2</kbd><span><strong>Sky Rings</strong>Swing through <i id="ringCount">16</i> rings above campus, against the clock.</span><em id="bestRings"></em></button></li>
+        <li data-secret hidden><button data-mission="hill"><kbd>3</kbd><span><strong>Hill Bomb</strong>Race gate to gate down CSM’s biggest hill, a 118 ft drop.</span><em id="bestHill"></em></button></li>
+        <li data-secret hidden><button data-mission="trick"><kbd>4</kbd><span><strong>Trick Attack</strong>75 seconds. Highest score wins.</span><em id="bestTrick"></em></button></li>
+      </ul>
+      <div id="sheet" hidden><ol id="sums"></ol><div id="verdict"><p>Chance you’re late to class</p><strong id="late"></strong><p id="says"></p></div></div>
+      <button id="keepOn">Resume</button>
+      <button id="roam" hidden>Free roam</button>
+      <div class="extras"><button id="timeBtn"><span id="timeLabel">Golden hour</span> <kbd>T</kbd></button><button id="soundBtn"><span id="soundLabel">Sound on</span> <kbd>N</kbd></button><button id="suitBtn" hidden></button><p id="suitLine" hidden></p></div>
+    </div>
+    <div id="stick" aria-hidden="true"><i></i></div>
+    <div id="pads"><button id="walkBtn"><span id="walkLabel">Skate</span></button><button id="tFlip">Zip</button><button id="tBoost">Run</button><button id="tJump">Jump</button></div>
+  </section>
+</body>
+</html>
